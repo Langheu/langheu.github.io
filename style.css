@@ -1,0 +1,523 @@
+/*
+   =================================
+   RÉINITIALISATION ET BASE
+   =================================
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+/* ... dans la section VARIABLES ET RÉINITIALISATION DE BASE ... */
+
+:root {
+    --neon-blue: #bee9e9;
+    --neon-green: #a3a3c3;
+    /* Nouveau : Vert néon distinctif */
+    --neon-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+}
+
+/*
+   =================================
+   BOUTONS NÉON (Mise à jour pour alignement)
+   =================================
+*/
+
+.intro-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    /* Aligne les boutons côte à côte */
+    gap: 15px;
+    /* Espace entre les deux boutons */
+    flex-wrap: wrap;
+    /* Assure la réactivité si l'écran est très petit */
+
+}
+
+/* Style commun aux deux boutons (ajustement de la marge) */
+.btn-cv,
+.btn-about {
+    display: inline-block;
+    background-color: transparent;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition:
+        box-shadow 0.4s ease-in-out,
+        background-color 0.4s ease-in-out,
+        color 0.4s ease-in-out;
+}
+
+/* 1. Style du bouton CV */
+.btn-cv {
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+}
+
+.btn-cv:hover {
+    color: #729de7;
+    background-color: var(--neon-blue);
+    box-shadow:
+        0 0 10px var(--neon-blue),
+        0 0 25px var(--neon-blue),
+        0 0 50px var(--neon-blue);
+}
+
+/* 2. NOUVEAU Style du bouton À PROPOS  */
+.btn-about {
+    color: var(--neon-green);
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green);
+    height: 60px;
+    margin-top: 23px;
+}
+
+.btn-about:hover {
+    /* Le bouton "s'allume" au survol */
+    color: #dfcaca;
+    background-color: var(--neon-green);
+    box-shadow:
+        0 0 10px var(--neon-green),
+        0 0 25px var(--neon-green),
+        0 0 50px var(--neon-green);
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif sans-serif;
+    /* Choisissez une police de caractères moderne */
+    line-height: 1.9;
+    background-color: #39395e;
+    /* Couleur de fond légère */
+    color: #f0ecec;
+}
+
+/*
+   =================================
+   NAVIGATION ET EN-TÊTE
+   =================================
+*/
+header {
+    background-color: #6f6c6c;
+    color: white;
+    padding: 0.3rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    /* Rendre l'en-tête fixe en haut */
+    top: 0;
+    z-index: 100;
+    background: #012447;
+    left: 0;
+
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    min-height: 10vh;
+    height: 100px;
+    margin-top: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: flex;
+    transition: background-color 0.3s;
+    border-radius: 10px;
+    z-index: 1;
+    background: linear-gradient;
+}
+
+nav ul li a:hover {
+    background-color: #193955;
+    border-radius: 5px;
+
+}
+
+/*
+   =================================
+   MISE EN PAGE GÉNÉRALE
+   =================================
+*/
+main {
+    padding-top: 50px;
+    /* Pour éviter que le contenu ne soit masqué par l'en-tête fixe */
+}
+
+.content-section {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-radius: 5px;
+    color: #121213;
+    font-size: 20px;
+
+}
+
+.content-section:nth-child(even) {
+    background-color: #8484aa;
+    /* Alterner la couleur de fond des sections */
+    border-radius: 8px;
+
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #287fd6;
+    /* Couleur d'accentuation */
+}
+
+.lien {
+    border-radius: #33fffc;
+    font-size: 20px;
+}
+
+
+/*
+   =================================
+   SECTION ACCUEIL (HERO) - Image Gauche/Texte Droit
+   =================================
+*/
+#accueil {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 5%;
+    gap: 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Conserver l'alignement pour le texte justifié sur le bloc droit */
+    text-align: left;
+}
+
+.intro {
+    order: 2;
+    /* Force ce bloc à être le deuxième (à droite) */
+    flex: 3;
+    text-align: justify;
+    /* Conserver la justification */
+}
+
+/* L'image  passe à gauche */
+.profil-image {
+    order: 1;
+    /* Force ce bloc à être le premier (à gauche) */
+    flex: 1;
+    text-align: left;
+    /* Aligner l'image à gauche dans son conteneur */
+}
+
+/* Ajustement de l'alignement du titre et du paragraphe pour le nouveau côté */
+.intro h2 {
+    text-align: center;
+    /* Aligne le titre sur la droite */
+    margin-bottom: 0.5rem;
+}
+
+.intro p {
+    text-align: justify;
+    max-width: 500px;
+    /* Le paragraphe est justifié, mais il faut le placer à droite dans le conteneur */
+    margin: 0 0 1.5rem auto;
+    font-size: 20px;
+}
+
+/* Conserver les media queries pour le mobile */
+@media (max-width: 768px) {
+    #accueil {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .intro,
+    .profil-image {
+        order: unset;
+        flex: unset;
+        text-align: center;
+    }
+
+    .intro h2,
+    .intro p {
+        text-align: center;
+        margin: 2px;
+    }
+}
+
+
+/* Styles pour agrandir la police dans la section À Propos */
+#a-propos p {
+    font-size: 1.18rem;
+    /* Augmente la taille du texte à 1.15 fois la taille de base (environ 18-19px) */
+    line-height: 1.8;
+    /* Optionnel : Augmente l'espacement entre les lignes pour améliorer la lisibilité */
+    max-width: 800px;
+    /* Optionnel : Limite la largeur du texte pour éviter les lignes trop longues */
+    margin: 1rem auto 0;
+    /* Centre le paragraphe */
+    text-align: justify;
+    /* Justifie le texte (vous pouvez aussi utiliser 'left' ou 'center') */
+}
+
+.profil-image img {
+    width: 450px;
+    /* Taille de l'image de profil */
+    height: 600px;
+    border-radius: 50%;
+    /* Rendre l'image ronde */
+    object-fit: cover;
+    border: 5px solid #06376a;
+    margin-bottom: 1.5rem;
+
+}
+
+.intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/*
+   =================================
+   SECTION COMPÉTENCES (COLONNES)
+   =================================
+*/
+.section-description {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-style: normal;
+    color: #191818;
+}
+
+.skills-container {
+    display: grid;
+    /* Crée 3 colonnes de taille égale, s'ajustant au besoin */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+.skill-card {
+    background: #ebe6e6;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    border: 1px solid #333;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    /* Effet néon subtil au survol */
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px #a2bfda80, 0 0 8px var(--neon-blue);
+}
+
+.skill-card h3 {
+    color: var(--neon-blue);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.skill-icon {
+    font-size: 3rem;
+    color: var(--neon-blue);
+    margin-bottom: 1rem;
+    /* Ajoutez de l'ombre néon à l'icône */
+    text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+}
+
+.skill-card ul {
+    list-style: none;
+    text-align: left;
+    padding-left: 0;
+}
+
+.skill-card ul li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #efeaea;
+}
+
+.skill-card ul li:last-child {
+    border-bottom: none;
+}
+
+/* --- Adaptation Mobile --- */
+@media (max-width: 768px) {
+    .skills-container {
+        /* Sur mobile, le minmax(300px, 1fr) fait basculer la grille en 1 colonne */
+        grid-template-columns: 1fr;
+    }
+}
+
+/*
+   =================================
+   BOUTONS ET FORMULAIRES
+   =================================
+*/
+.btn-cv,
+.btn-submit {
+    display: inline-block;
+    background-color: #5651eb;
+    /* Couleur pour le bouton CV (vert) */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+
+}
+
+.btn-cv:hover,
+.btn-submit:hover {
+    background-color: #a4bfe5;
+    transform: translateY(-2px);
+}
+
+/* Styles du formulaire de contact */
+#contact form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#contact label {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+#contact input,
+#contact textarea {
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+#contact h2,
+p {
+    text-align: center;
+}
+
+/*
+   =================================
+   GRILLE DE PROJETS
+   =================================
+*/
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/*
+   =================================
+   PIED DE PAGE
+   =================================
+*/
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/*
+   =================================
+   MÉDIAS QUERIES (Réactivité Mobile)
+   =================================
+*/
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 0.5rem;
+    }
+
+    nav ul li a {
+        padding: 0.5rem 0;
+    }
+
+    #accueil {
+        padding: 4rem 5%;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        /* Une seule colonne sur mobile */
+    }
+}
+
+/* Variables Néon  */
+:root {
+    --neon-blue: #bbb9d8;
+    --neon-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+}
+
+.social-links {
+    text-align: center;
+    padding-top: 20px;
+}
+
+/* Style de base des icônes sociales */
+.social-links {
+    font-size: 2rem;
+    margin: 0 0.3rem;
+    transition: all 0.3s ease-in-out;
+  
+   
+}
+
+/*
+   =================================
+   CONTACT ET FORMULAIRE - Liens Sociaux
+   =================================
+*/
+
+/* 1. Style de base de l'icône (maintenu) */
+.social-links  {
+    font-size: 3rem;
+    margin: 0;
+    transition: all 0.3s ease-in-out;
+    margin: 20px;
+    transform: translate(0, -10%);
+}
+
+
+

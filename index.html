@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Mon Portfolio </title>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>LANGHEU Marcel</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#a-propos">À Propos</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="profil-image">
+                <img src="Img.jpg" alt="Photo de profil de [Votre Nom]">
+            </div>
+            <div class="intro">
+                <h2>Bonjour! <br>je suis Langheu Marcel </h2>
+                <p> Bienvenue sur mon portfolio.Un développeur passionné spécialisé.
+                    <br>Fort d'une double expertise en
+                    infrastructure numérique et en création d'applications web, je construis des systèmes robustes,
+                    sécurisés et performants.
+                    Mon objectif : assurer la fiabilité des communications tout en développant des solutions web
+                    innovantes.
+                </p>
+                <div class="intro-buttons">
+        <a href="votre-cv.pdf" download class="btn-cv">
+            Télécharger mon CV
+        </a>
+
+        <a href="#a-propos" class="btn-about">
+            En savoir plus
+        </a>
+    </div>
+            </div>
+        </section>
+
+        <section id="a-propos" class="content-section">
+            <h2>À Propos de Moi</h2>
+            <p>
+                Mon Parcours : De la Fibre au Frontend
+
+                Issu d'une formation en Ingénierie Réseaux et Télécommunications, j'ai développé une compréhension
+                approfondie des architectures complexes,
+                de la gestion des protocoles de routage à l'optimisation des performances de la fibre optique.
+                Mon expérience dans ce domaine me confère un sens aigu de la sécurité, de la stabilité et de la haute
+                disponibilité.
+                </p>
+                <p><br>Au fil des ans, ma curiosité pour le développement logiciel m'a mené vers le développement web.
+                J'utilise désormais mes compétences en développement (HTML, CSS, JavaScript,React) pour créer des outils
+                internes efficaces et des applications clients intuitives.
+                </p>
+
+                <br>Ce qui fait ma force : Je ne fais pas que coder ou configurer ; j'adopte une approche systémique. Je
+                conçois une application en tenant compte de l'infrastructure qui l'hébergera,
+                et je gère les réseaux en pensant aux applications qu'ils desservent.
+                Cette vision globale est la clé pour des projets réussis de bout en bout.
+            </p>
+
+        </section>
+
+        <section id="competences" class="content-section">
+            <h2>Mes Compétences</h2>
+            <p class="section-description">Ma polyvalence me permet d'intervenir de l'infrastructure à l'interface
+                utilisateur.</p>
+
+            <div class="skills-container">
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Réseaux & Télécoms</h3>
+                    <ul>
+                        <li>Conception et déploiement d'architectures LAN.</li>
+                        <li>Protocoles de routage (OSPF, BGP).</li>
+                        <li>Virtualisation et Cloud Networking.</li>
+                        <li>Gestion de la performance (QoS).</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Sécurité & Maintenance</h3>
+                    <ul>
+                        <li>Configuration de Firewalls et VPN (IPsec).</li>
+                        <li>Audit de sécurité et gestion des identités (IAM).</li>
+                        <li>Diagnostic et résolution des pannes.</li>
+                        <li>Gestion des systèmes d'exploitation (Linux/Windows Server).</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Développement Web</h3>
+                    <ul>
+                        <li>Langages front-end :HTML5, CSS3, JavaScript.</li>
+                        <li>Frameworks/Librairies : React</li>
+                        <li>Intégration et responsive design.</li>
+                        <li>Gestion de bases de données (SQL, NoSQL).</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="projets" class="content-section">
+            <h2>Mes Projets En cours</h2>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <h3>Projet 1</h3>
+                    
+                </article>
+
+                <article class="project-card">
+                    <h3> Projet 2</h3>
+                   
+                </article>
+
+            </div>
+        </section>
+
+      <section id="contact" class="content-section">
+            <h2>Contactez-moi</h2>
+            <p>Un Défi à relever ? Contactez-moi pour discuter de vos besoins.</p>
+            
+            <form> 
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" required>
+                
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message :</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                
+                <button type="submit" class="btn-submit">Envoyer</button>
+            </form>
+            
+            <div class="social-links">
+               <a href=""><i class='bx bxl-whatsapp'></i></a> 
+               <a href=""><i class='bx bxl-facebook-circle'></i></a>
+               <a href=""><i class='bx bxl-linkedin'></i></a>
+               <a href=""><i class='bx bxl-tiktok'></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Marcel Taigue. Tous droits réservés.</p>
+    </footer>
+
+</body>
+
+</html>
